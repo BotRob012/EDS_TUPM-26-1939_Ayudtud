@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Methodology | {{ topic_id }}{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Methodology & System Architecture ({{ topic_id }})</h2>
+  <p>
+    <strong>Activity 10 Continuity:</strong> Retains Flask, Flask-WTF CSRF validation, Flask-SQLAlchemy
+    with SQLite (`User` and `AnalysisRun` models), and Flask-Login session management while separating
+    the 8-stage numerical pipeline in <code>analysis/pipeline.py</code>.
+  </p>
+  <p>
+    <strong>Pipeline Stages:</strong> (1) Load & verify required columns, (2) Standardize numeric and
+    timestamp fields, (3) Apply unique filter (<code>elapsed_recovery_sec</code> in 0–300 s and
+    valid cohorts), (4) Deduplicate, drop missing values, and flag IQR outliers, (5) Compute sample
+    statistics (<code>ddof=1</code>) and cohort comparisons, (6) Render 3 static graphs and 2
+    animations, (7) Display inside protected views, and (8) Export cleaned CSV, JSON summary, and
+    visualization files.
+  </p>
+  <p>
+    <strong>Limitations:</strong> Observational wearable heart-rate telemetry characterizes statistical
+    association and recovery trajectories rather than clinical diagnosis or causal inference.
+  </p>
+</section>
+{% endblock %}

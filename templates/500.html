@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}500 Server Error | {{ topic_id }}{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>500 — Application Error</h2>
+  <p>An unexpected error occurred while processing your request.</p>
+  <a href="{{ url_for('home') }}" class="btn">Back to Home</a>
+</section>
+{% endblock %}

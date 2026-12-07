@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Home | {{ topic_id }}{% endblock %}
+{% block content %}
+<section class="card">
+  <span class="pulse-badge">Assigned Topic ID: {{ topic_id }} — Pillar 9: Biomedical & Wearable Systems</span>
+  <h1>{{ project_title }}</h1>
+  <p>
+    <strong>Engineering Problem:</strong> Post-exercise heart rate recovery (HRR) reflects autonomic nervous
+    system reactivation after exertion, yet raw wearable telemetry contains missing samples, duplicate
+    timestamps, out-of-window intervals, and cohort differences that distort summary metrics.
+  </p>
+  <p>
+    <strong>Application Purpose:</strong> This Flask application extends the Laboratory Activity 10
+    authentication and database architecture into a reproducible 8-stage Python analytics pipeline with
+    interactive statistics, three static graphs, and two playable animations inside a protected dashboard.
+  </p>
+  <div style="margin-top:1rem;">
+    {% if current_user.is_authenticated %}
+      <a href="{{ url_for('dashboard') }}" class="btn">Open Research Dashboard</a>
+    {% else %}
+      <a href="{{ url_for('login') }}" class="btn">Sign In to Dashboard</a>
+      <a href="{{ url_for('register') }}" class="btn btn-outline">Register Account</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

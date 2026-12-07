@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Signed Out | {{ topic_id }}{% endblock %}
+{% block content %}
+<section class="card auth-anim-card" style="text-align:center;">
+  <span class="pulse-badge">Session Terminated</span>
+  <h2>You Have Signed Out</h2>
+  <p>Your Flask-Login session is now closed. Protected dashboard and output routes require authentication again.</p>
+  <a href="{{ url_for('login') }}" class="btn">Return to Sign In</a>
+</section>
+{% endblock %}

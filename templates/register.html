@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Sign Up | {{ topic_id }}{% endblock %}
+{% block content %}
+<section class="card auth-anim-card">
+  <span class="pulse-badge">Animated Registration • {{ topic_id }}</span>
+  <h2>Create Research Account</h2>
+  <form method="POST" action="{{ url_for('register') }}">
+    {{ form.hidden_tag() }}
+    <div class="form-group">
+      {{ form.full_name.label }}
+      {{ form.full_name(placeholder="e.g., Ayudtud") }}
+      {% for err in form.full_name.errors %}<small style="color:#f87171;">{{ err }}</small>{% endfor %}
+    </div>
+    <div class="form-group">
+      {{ form.email.label }}
+      {{ form.email(placeholder="researcher@tup.edu.ph") }}
+      {% for err in form.email.errors %}<small style="color:#f87171;">{{ err }}</small>{% endfor %}
+    </div>
+    <div class="form-group">
+      {{ form.password.label }}
+      {{ form.password(placeholder="Minimum 8 characters") }}
+      {% for err in form.password.errors %}<small style="color:#f87171;">{{ err }}</small>{% endfor %}
+    </div>
+    <div class="form-group">
+      {{ form.confirm_password.label }}
+      {{ form.confirm_password(placeholder="Re-enter password") }}
+      {% for err in form.confirm_password.errors %}<small style="color:#f87171;">{{ err }}</small>{% endfor %}
+    </div>
+    {{ form.submit(class_="btn") }}
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Research Dashboard | {{ topic_id }}{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Protected Research Dashboard — {{ results.topic_id if results else "BIO-01" }}</h2>
+  <p>Signed in as <strong>{{ current_user.email }}</strong>.</p>
+  <form method="POST" action="{{ url_for('dashboard') }}" class="grid-2">
+    {{ run_form.hidden_tag() }}
+    <div class="form-group">
+      {{ run_form.cohort_group.label }}
+      {{ run_form.cohort_group() }}
+    </div>
+    <div class="form-group" style="display:flex; align-items:flex-end;">
+      {{ run_form.submit(class_="btn") }}
+    </div>
+  </form>
+</section>
+
+{% if results %}
+<section class="card">
+  <h3>Data Pipeline & Cleaning Summary</h3>
+  <p><strong>Unique Filter:</strong> <code>{{ results.filter_meta.filter_rule }}</code></p>
+  <p>
+    Raw rows: <strong>{{ results.load_meta.raw_rows }}</strong> |
+    Filtered rows: <strong>{{ results.filter_meta.filtered_rows }}</strong> |
+    Duplicates removed: <strong>{{ results.clean_meta.duplicates_removed }}</strong> |
+    Missing rows dropped: <strong>{{ results.clean_meta.missing_rows_dropped }}</strong> |
+    Final cleaned rows: <strong>{{ results.clean_meta.final_rows }}</strong> |
+    IQR outliers flagged: <strong>{{ results.clean_meta.flagged_outliers_count }}</strong>
+  </p>
+  <p>
+    <strong>Engineering Finding:</strong> Sample statistics use <code>ddof=1</code>. Pearson correlation
+    between heart rate (bpm) and recovery delta (bpm) is <strong>{{ results.stats.pearson_r_hr_vs_delta }}</strong>.
+  </p>
+  <div class="grid-2">
+    <div>
+      <h4>Heart Rate (bpm) — Sample Stats (ddof=1)</h4>
+      <ul>
+        <li>n: {{ results.stats.heart_rate_bpm.n }}</li>
+        <li>Mean: {{ results.stats.heart_rate_bpm.mean }} bpm | Median: {{ results.stats.heart_rate_bpm.median }} bpm</li>
+        <li>Std Dev: {{ results.stats.heart_rate_bpm.std_sample_ddof1 }} bpm | Variance: {{ results.stats.heart_rate_bpm.var_sample_ddof1 }} bpm²</li>
+        <li>IQR: {{ results.stats.heart_rate_bpm.iqr }} bpm | Skewness: {{ results.stats.heart_rate_bpm.skewness }}</li>
+      </ul>
+    </div>
+    <div>
+      <h4>HR Recovery Delta (bpm) — Sample Stats (ddof=1)</h4>
+      <ul>
+        <li>n: {{ results.stats.hr_recovery_delta_bpm.n }}</li>
+        <li>Mean: {{ results.stats.hr_recovery_delta_bpm.mean }} bpm | Median: {{ results.stats.hr_recovery_delta_bpm.median }} bpm</li>
+        <li>Std Dev: {{ results.stats.hr_recovery_delta_bpm.std_sample_ddof1 }} bpm | Variance: {{ results.stats.hr_recovery_delta_bpm.var_sample_ddof1 }} bpm²</li>
+        <li>IQR: {{ results.stats.hr_recovery_delta_bpm.iqr }} bpm | Skewness: {{ results.stats.hr_recovery_delta_bpm.skewness }}</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h3>Cleaned Data Preview (First 12 Rows)</h3>
+  <div style="overflow-x:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>Participant</th>
+          <th>Elapsed (s)</th>
+          <th>Cohort</th>
+          <th>HR (bpm)</th>
+          <th>Recovery Delta (bpm)</th>
+          <th>MET</th>
+          <th>IQR Outlier</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in results.preview_rows %}
+        <tr>
+          <td>{{ row.participant_id }}</td>
+          <td>{{ row.elapsed_recovery_sec }}</td>
+          <td>{{ row.cohort_group }}</td>
+          <td>{{ row.heart_rate_bpm }}</td>
+          <td>{{ row.hr_recovery_delta_bpm }}</td>
+          <td>{{ row.activity_intensity_met }}</td>
+          <td>{{ "Yes" if row.hr_iqr_outlier else "No" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h3>Static Research Visualizations (3 Required)</h3>
+  <div class="grid-3">
+    <div>
+      <img class="graph-img" src="{{ url_for('protected_static_graph', filename=results.artifacts.fig1) }}" alt="Recovery Curve" />
+      <p><small><strong>Figure 1:</strong> Mean heart rate trajectory across post-exercise recovery time by cohort.</small></p>
+    </div>
+    <div>
+      <img class="graph-img" src="{{ url_for('protected_static_graph', filename=results.artifacts.fig2) }}" alt="Recovery Delta Boxplot" />
+      <p><small><strong>Figure 2:</strong> Distribution and spread of heart rate recovery delta across cohorts.</small></p>
+    </div>
+    <div>
+      <img class="graph-img" src="{{ url_for('protected_static_graph', filename=results.artifacts.fig3) }}" alt="HR vs Delta Scatter" />
+      <p><small><strong>Figure 3:</strong> Scatter relationship between heart rate and recovery delta.</small></p>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h3>Playable Data Animations (2 Required)</h3>
+  <div class="grid-2">
+    <div>
+      <h4>Animation 1: Cumulative Mean HR Progression (Plotly)</h4>
+      <iframe class="anim-frame" src="{{ url_for('protected_animation', filename=results.artifacts.anim1) }}"></iframe>
+    </div>
+    <div>
+      <h4>Animation 2: Recovery Delta Evolution by Cohort (Matplotlib)</h4>
+      <iframe class="anim-frame" src="{{ url_for('protected_animation', filename=results.artifacts.anim2) }}"></iframe>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

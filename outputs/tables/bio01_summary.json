@@ -1,0 +1,91 @@
+{
+  "topic_id": "BIO-01",
+  "project_title": "Heart Rate Recovery and Post-Activity Dynamics in Wearable Sensor Telemetry",
+  "cleaning_summary": {
+    "initial_filtered_rows": 152,
+    "duplicates_removed": 0,
+    "missing_rows_dropped": 0,
+    "final_rows": 152,
+    "iqr_bounds_bpm": {
+      "q1": 87.0,
+      "q3": 147.0,
+      "iqr": 60.0,
+      "lower": -3.0,
+      "upper": 237.0
+    },
+    "flagged_outliers_count": 0
+  },
+  "statistics": {
+    "ddof": 1,
+    "estimator_note": "Unbiased sample variance and sample standard deviation (ddof=1).",
+    "heart_rate_bpm": {
+      "n": 152,
+      "mean": 116.092,
+      "median": 119.0,
+      "std_sample_ddof1": 34.807,
+      "var_sample_ddof1": 1211.554,
+      "iqr": 60.0,
+      "range": 118.0,
+      "skewness": -0.058
+    },
+    "hr_recovery_delta_bpm": {
+      "n": 152,
+      "mean": 62.908,
+      "median": 60.0,
+      "std_sample_ddof1": 34.807,
+      "var_sample_ddof1": 1211.554,
+      "iqr": 60.0,
+      "range": 118.0,
+      "skewness": 0.058
+    },
+    "pearson_r_hr_vs_delta": -1.0,
+    "groups": {
+      "Running": {
+        "count": 66,
+        "hr_bpm": {
+          "n": 66,
+          "mean": 113.576,
+          "median": 114.0,
+          "std_sample_ddof1": 33.578,
+          "var_sample_ddof1": 1127.51,
+          "iqr": 52.0,
+          "range": 112.0,
+          "skewness": 0.087
+        },
+        "recovery_delta_bpm": {
+          "n": 66,
+          "mean": 65.424,
+          "median": 65.0,
+          "std_sample_ddof1": 33.578,
+          "var_sample_ddof1": 1127.51,
+          "iqr": 52.0,
+          "range": 112.0,
+          "skewness": -0.087
+        }
+      },
+      "Walking": {
+        "count": 86,
+        "hr_bpm": {
+          "n": 86,
+          "mean": 118.023,
+          "median": 122.0,
+          "std_sample_ddof1": 35.796,
+          "var_sample_ddof1": 1281.388,
+          "iqr": 65.75,
+          "range": 118.0,
+          "skewness": -0.17
+        },
+        "recovery_delta_bpm": {
+          "n": 86,
+          "mean": 60.977,
+          "median": 57.0,
+          "std_sample_ddof1": 35.796,
+          "var_sample_ddof1": 1281.388,
+          "iqr": 65.75,
+          "range": 118.0,
+          "skewness": 0.17
+        }
+      }
+    }
+  }
+}
